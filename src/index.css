@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+/* Cosmic background with stars */
+.dynamic-bg {
+  background: 
+    radial-gradient(ellipse at center, rgba(29, 78, 216, 0.15) 0%, transparent 65%),
+    radial-gradient(ellipse at bottom left, rgba(88, 28, 135, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at top right, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-theme {
+  background: 
+    radial-gradient(ellipse at center, rgba(29, 78, 216, 0.15) 0%, transparent 65%),
+    radial-gradient(ellipse at bottom left, rgba(88, 28, 135, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at top right, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+}
+
+.light-theme {
+  background: 
+    radial-gradient(ellipse at center, rgba(96, 165, 250, 0.2) 0%, transparent 65%),
+    radial-gradient(ellipse at bottom left, rgba(192, 132, 252, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at top right, rgba(248, 113, 113, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+}
+
+/* Animated starfield */
+.dynamic-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 160px 30px, #eee, transparent),
+    radial-gradient(1px 1px at 200px 60px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 240px 90px, #fff, transparent),
+    radial-gradient(2px 2px at 280px 20px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 320px 70px, #eee, transparent),
+    radial-gradient(1px 1px at 360px 40px, rgba(255,255,255,0.6), transparent);
+  background-repeat: repeat;
+  background-size: 400px 400px;
+  animation: twinkle 20s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes twinkle {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(-400px) translateX(400px);
+  }
+}
+
+/* Glass effect with better transparency */
+.glass-effect {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Custom scrollbar with gradient */
+.messages-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 10px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6, #ec4899);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #4f46e5, #7c3aed, #db2777);
+}
+
+/* Enhanced message animations */
+.message-bubble {
+  animation: messageSlideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transform-origin: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.message-bubble::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+@keyframes messageSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.message-item {
+  animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating particles with glow */
+.floating-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: float 25s infinite linear;
+  box-shadow: 
+    0 0 10px 2px rgba(139, 92, 246, 0.3),
+    0 0 20px 4px rgba(99, 102, 241, 0.2);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Enhanced particles background for header */
+.particles-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.3) 2px, transparent 0),
+    radial-gradient(circle at 75% 75%, rgba(99, 102, 241, 0.2) 1px, transparent 0);
+  background-size: 50px 50px, 30px 30px;
+  animation: particlesMove 20s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes particlesMove {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    transform: translateX(-50px) translateY(-50px);
+  }
+}
+
+/* Gradient text animation */
+.animate-gradient {
+  background: linear-gradient(-45deg, #60a5fa, #8b5cf6, #ec4899, #06b6d4);
+  background-size: 400% 400%;
+  animation: gradientShift 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Enhanced typing animation */
+.typing-bar {
+  width: 4px;
+  height: 18px;
+  background: linear-gradient(to top, #6366f1, #8b5cf6, #ec4899);
+  border-radius: 2px;
+  display: inline-block;
+  margin: 0 1px;
+  animation: typing 1.2s infinite ease-in-out;
+  transform-origin: bottom;
+}
+
+.typing-bar:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.typing-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Enhanced hover effects */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.message-bubble:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 15px 35px -5px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Input focus enhancement */
+input:focus {
+  transform: scale(1.02);
+  box-shadow: 
+    0 0 0 3px rgba(99, 102, 241, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Button press effect */
+button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .dynamic-bg {
+    padding: 0.5rem;
+  }
+  
+  .message-bubble {
+    max-width: 90% !important;
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(15px);
+  }
+  
+  .floating-particle {
+    display: none;
+  }
+}
+
+/* Loading states */
+button:disabled {
+  opacity: 0.6;
+  transform: none !important;
+  cursor: not-allowed;
+}
+
+/* Custom border gradients */
+.border-gradient {
+  border: double 1px transparent;
+  background-image: 
+    linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+    linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
